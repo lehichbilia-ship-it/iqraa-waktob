@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1689E8">
+
+
+<title>اقرأ واكتب - الأستاذة لينا</title>
+<style>
+:root{
+--blue:#1689E8;--purple:#7B2DE2;--green:#41B51F;--pink:#FF4F91;--yellow:#FFC928;
+--cream:#FFFBF2;--navy:#10284B;--soft:#E9F7FF;--purpleSoft:#F0E8FF;--greenSoft:#EAF7E6;--pinkSoft:#FFEEF6;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--cream);font-family:Arial,Tahoma,sans-serif;color:var(--navy)}
+.app{max-width:440px;margin:auto;min-height:100vh;padding:18px 16px 96px}
+.screen{display:none;animation:fade .18s ease}
+.screen.active{display:block}
+@keyframes fade{from{opacity:.2;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.hero{background:linear-gradient(135deg,var(--blue),var(--purple));border-radius:30px;padding:18px;color:white;display:flex;gap:14px;align-items:center;box-shadow:0 12px 30px #1689e838}
+.logo{width:82px;height:82px;border-radius:25px;background:linear-gradient(135deg,#fff2fc,#e9f7ff);display:grid;place-items:center;font-size:39px;box-shadow:0 8px 18px #0002;flex:0 0 82px}
+h1{font-size:36px;line-height:1;margin:0;font-weight:900}.sub{font-size:13px;font-weight:800;margin-top:8px}
+.card{background:#fff;border-radius:26px;padding:16px;margin-top:16px;box-shadow:0 7px 18px #10284b12}
+.notice{background:#e9f7ff;border:2px dashed var(--blue)}
+.progress{height:15px;background:#FFE8B0;border-radius:20px;overflow:hidden;margin:12px 0 6px}.bar{height:100%;background:var(--green);border-radius:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.iconCard{border:0;border-radius:28px;padding:16px 10px;min-height:150px;color:white;font:inherit;font-weight:900;text-align:center;cursor:pointer;box-shadow:0 8px 18px #0001;transition:.12s}
+.iconCard:active,.wideBtn:active,.lesson:active,.btn:active,.back:active,.soundBtn:active,.bottomNav button:active{transform:scale(.97)}
+.ico{width:60px;height:60px;margin:0 auto 10px;background:#ffffff32;border-radius:22px;display:grid;place-items:center;font-size:35px}
+.iconCard small{display:block;font-size:13px;margin-top:3px}.blue{background:var(--blue)}.purple{background:var(--purple)}.green{background:var(--green)}.pink{background:var(--pink)}
+.wideBtn{border:0;width:100%;margin-top:16px;border-radius:28px;background:var(--purpleSoft);padding:16px;display:flex;align-items:center;gap:14px;text-align:right;font:inherit;color:var(--navy);cursor:pointer}
+.wideBtn .bigico{width:72px;height:72px;border-radius:24px;background:white;display:grid;place-items:center;font-size:38px;flex:0 0 72px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:16px}.back{border:0;background:#fff;border-radius:18px;padding:10px 14px;font-weight:900;color:var(--purple);font:inherit;cursor:pointer}.title{font-size:24px;font-weight:900}
+.lesson{border:0;background:white;border-radius:24px;padding:15px;margin-bottom:12px;width:100%;display:flex;gap:12px;align-items:center;text-align:right;font:inherit;color:var(--navy);cursor:pointer;box-shadow:0 6px 14px #10284b10}
+.circle{width:60px;height:60px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;font-size:31px;font-weight:900;color:var(--purple);flex:0 0 60px}
+.wordRow{background:#fff;border-radius:20px;padding:12px;margin:8px 0;display:flex;align-items:center;gap:10px}
+.wordText{font-size:23px;font-weight:900;flex:1}
+.soundBtn{border:0;background:var(--blue);color:#fff;border-radius:18px;padding:10px 13px;font-weight:900;font:inherit;cursor:pointer;white-space:nowrap}
+.soundBtn.purpleSound{background:var(--purple)}
+.chip{display:inline-block;background:var(--soft);border-radius:18px;padding:9px 15px;margin:5px;font-size:20px;font-weight:900}
+.sentence{background:white;border-radius:18px;padding:13px;margin:8px 0;font-size:20px;font-weight:800;display:flex;gap:8px;align-items:center}
+.sentence span{flex:1}
+.btn{height:58px;width:100%;border:0;border-radius:24px;background:var(--yellow);color:var(--purple);font-size:19px;font-weight:900;margin-top:14px;cursor:pointer}
+input{width:100%;padding:16px;border:0;border-radius:22px;background:#fff;font-size:25px;text-align:center;outline:2px solid transparent}input:focus{outline-color:var(--blue)}
+.result{font-size:20px;font-weight:900;color:var(--green);text-align:center;margin-top:14px;min-height:30px}
+.storyImg{height:175px;background:linear-gradient(135deg,#e9f7ff,#ffeef6);border-radius:30px;display:grid;place-items:center;font-size:72px;margin-bottom:16px}
+.storyText{font-size:21px;line-height:1.9;font-weight:700}
+.q{background:var(--greenSoft);border-radius:18px;padding:13px;margin:10px 0;font-weight:800;font-size:18px}
+.bottomNav{position:fixed;left:0;right:0;bottom:0;background:white;border-top:1px solid #eee;display:flex;justify-content:center;gap:8px;padding:10px;box-shadow:0 -8px 18px #00000008;z-index:10}
+.bottomNav button{border:0;border-radius:16px;padding:9px 11px;background:#f5f5f5;color:var(--navy);font-weight:900;cursor:pointer}
+.install{display:none;background:var(--yellow);color:var(--purple);border:0;border-radius:22px;padding:14px;font-weight:900;font-size:17px;width:100%;margin-top:14px}
+.footerText{font-size:13px;color:#555;margin-top:8px;text-align:center}
+.freeBadge{display:inline-block;background:var(--yellow);color:var(--purple);border-radius:20px;padding:7px 14px;font-weight:900;margin-top:10px;box-shadow:0 4px 10px #0001}
+@media(min-width:600px){.app{border-left:1px solid #eee;border-right:1px solid #eee}}
+</style>
+</head>
+<body>
+<main class="app">
+
+<section id="home" class="screen active">
+  <div class="hero">
+    <div class="logo">📖✏️</div>
+    <div><h1>اقرأ واكتب</h1><div class="sub">بإشراف الأستاذة لينا للتعليم الابتدائي</div></div>
+  </div>
+  <div style="text-align:center"><span class="freeBadge">مجاني للأطفال</span></div>
+
+  <button id="installBtn" class="install">تثبيت التطبيق على الهاتف</button>
+
+  <div class="card notice">
+    <strong>تطبيق مجاني مقدم من الأستاذة لينا</strong><br>
+    تطبيق اقرأ واكتب مجاني للأطفال، يساعدهم على تقوية القراءة والكتابة والإملاء، مع رنة جميلة وزر استماع قبل القراءة.
+  </div>
+
+  <div class="card">
+    <h2 style="margin:0">رحلة اليوم 🌟</h2>
+    <div>أكمل 3 أنشطة لتحصل على نجمة جديدة.</div>
+    <div class="progress"><div class="bar" style="width:35%"></div></div>
+    <strong>35% من تحدي اليوم</strong>
+  </div>
+
+  <div class="grid">
+    <button class="iconCard blue" data-open="lessons"><div class="ico">📖</div>القراءة<small>استمع ثم اقرأ</small></button>
+    <button class="iconCard purple" data-open="dictation"><div class="ico">✏️</div>الإملاء<small>استمع واكتب</small></button>
+    <button class="iconCard green" data-open="builder"><div class="ico">🧩</div>تركيب الكلمات<small>رتب الحروف</small></button>
+    <button class="iconCard pink" data-open="progress"><div class="ico">⭐</div>تقدمي<small>نجوم وتقييم</small></button>
+  </div>
+
+  <button class="wideBtn" data-open="stories">
+    <div class="bigico">📚</div>
+    <div><h2 style="margin:0;color:var(--purple)">قصص للقراءة</h2><div style="font-weight:700">القصة تقرأ صوتيا قبل أن يقرأها الطفل</div></div>
+  </button>
+
+  <div class="card" style="background:var(--greenSoft)">
+    <strong>👩‍🏫 ملاحظة الأستاذة لينا:</strong>
+    النصوص غير مشكلة، لكن يوجد زر استماع للكلمات والجمل لمساعدة الطفل.
+  </div>
+
+  <div class="card">
+    <strong>حقوق التصميم والتقديم</strong><br>
+    هذا التطبيق التعليمي المجاني مقدم باسم: <strong>الأستاذة لينا للتعليم الابتدائي</strong><br>
+    الهدف: مساعدة الأطفال على التعلم بطريقة ممتعة وسهلة.
+  </div>
+</section>
+
+<section id="lessons" class="screen">
+  <div class="top"><button class="back" data-open="home">رجوع</button><div class="title">دروس القراءة</div></div>
+  <button class="lesson" data-lesson="0"><div class="circle">ب</div><div><strong>الدرس 1: حرف الباء</strong><br>باب، بطة، بيت، كتاب</div></button>
+  <button class="lesson" data-lesson="1"><div class="circle">م</div><div><strong>الدرس 2: حرف الميم</strong><br>ماء، ماما، مدرسة، قلم</div></button>
+  <button class="lesson" data-lesson="2"><div class="circle">س</div><div><strong>الدرس 3: حرف السين</strong><br>سمك، سوق، سعيد، كرسي</div></button>
+  <button class="lesson" data-lesson="3"><div class="circle">ا</div><div><strong>الدرس 4: المد بالألف</strong><br>باب، مال، نام، سار</div></button>
+</section>
+
+<section id="lessonDetail" class="screen">
+  <div class="top"><button class="back" data-open="lessons">رجوع</button><div id="lessonTitle" class="title"></div></div>
+  <div class="card" style="text-align:center">
+    <div id="bigLetter" style="font-size:92px;font-weight:900;color:var(--blue)"></div>
+    <div id="goal" style="font-size:20px;font-weight:800"></div>
+    <button id="listenLessonBtn" class="btn">استمع إلى كلمات الدرس</button>
+  </div>
+  <h2>استمع ثم اقرأ الكلمة</h2>
+  <div id="words"></div>
+  <h2>استمع ثم اقرأ الجملة</h2>
+  <div id="sentences"></div>
+</section>
+
+<section id="dictation" class="screen">
+  <div class="top"><button class="back" data-open="home">رجوع</button><div class="title">تمرين الإملاء</div></div>
+  <div class="card" style="text-align:center">
+    <div style="font-size:62px">🔊</div>
+    <h2>استمع للكلمة ثم اكتبها</h2>
+    <button class="btn" id="dictListen">استمع إلى الكلمة</button>
+  </div>
+  <input id="dictInput" placeholder="اكتب الكلمة هنا">
+  <button class="btn" id="checkDict">تحقق من الإجابة</button>
+  <div id="dictResult" class="result"></div>
+</section>
+
+<section id="builder" class="screen">
+  <div class="top"><button class="back" data-open="home">رجوع</button><div class="title">تركيب الكلمات</div></div>
+  <div class="card" style="text-align:center">
+    <h2>استمع إلى الكلمة ثم رتب الحروف</h2>
+    <button class="btn" id="builderListen">استمع: كتاب</button>
+    <div style="margin-top:18px"><span class="chip">ك</span><span class="chip">ت</span><span class="chip">ا</span><span class="chip">ب</span></div>
+    <div style="font-size:44px;font-weight:900;color:var(--blue);margin-top:18px">كتاب</div>
+  </div>
+  <button class="btn" id="nextBuilder">التالي</button>
+</section>
+
+<section id="stories" class="screen">
+  <div class="top"><button class="back" data-open="home">رجوع</button><div class="title">قصص للقراءة</div></div>
+  <button class="lesson" data-story="0"><div class="circle">✏️</div><div><strong>القلم الذكي</strong><br>مستوى سهل</div></button>
+  <button class="lesson" data-story="1"><div class="circle">📖</div><div><strong>رحلة إلى المكتبة</strong><br>مستوى متوسط</div></button>
+  <button class="lesson" data-story="2"><div class="circle">🎁</div><div><strong>هدية النجاح</strong><br>مستوى متقدم</div></button>
+</section>
+
+<section id="storyDetail" class="screen">
+  <div class="top"><button class="back" data-open="stories">رجوع</button><div id="storyTitle" class="title"></div></div>
+  <div id="storyImg" class="storyImg"></div>
+  <button id="listenStoryBtn" class="btn">استمع إلى القصة</button>
+  <div class="card storyText" id="storyText"></div>
+  <h2>كلمات جديدة</h2>
+  <div id="storyWords"></div>
+  <h2>أسئلة الفهم</h2>
+  <div id="storyQuestions"></div>
+  <button class="btn" id="finishStory">أنهيت القصة</button>
+</section>
+
+<section id="progress" class="screen">
+  <div class="top"><button class="back" data-open="home">رجوع</button><div class="title">تقدمي</div></div>
+  <div class="card"><h2>القراءة</h2><div class="progress"><div class="bar" style="width:70%;background:var(--blue)"></div></div><strong>70%</strong></div>
+  <div class="card"><h2>الكتابة</h2><div class="progress"><div class="bar" style="width:50%;background:var(--purple)"></div></div><strong>50%</strong></div>
+  <div class="card"><h2>الإملاء</h2><div class="progress"><div class="bar" style="width:35%;background:var(--green)"></div></div><strong>35%</strong></div>
+  <div class="card"><h2>قصص القراءة</h2><div class="progress"><div class="bar" style="width:20%;background:var(--pink)"></div></div><strong>20%</strong></div>
+</section>
+
+</main>
+
+<nav class="bottomNav">
+  <button data-open="home">الرئيسية</button>
+  <button data-open="lessons">القراءة</button>
+  <button data-open="dictation">الإملاء</button>
+  <button data-open="stories">القصص</button>
+</nav>
+
+<script>
+const lessons=[
+ {title:'الدرس 1: حرف الباء',letter:'ب',goal:'أتعرف على حرف الباء وأقرأ كلمات بسيطة.',words:['باب','بطة','بيت','كتاب'],sentences:['فتح بلال الباب','رأيت بطة في الماء','في البيت كتاب']},
+ {title:'الدرس 2: حرف الميم',letter:'م',goal:'أميز حرف الميم في أول الكلمة ووسطها وآخرها.',words:['ماء','ماما','مدرسة','قلم'],sentences:['ذهبت مريم إلى المدرسة','شرب سامي الماء','معي قلم جميل']},
+ {title:'الدرس 3: حرف السين',letter:'س',goal:'أقرأ كلمات فيها حرف السين وأستعملها في جملة.',words:['سمك','سوق','سعيد','كرسي'],sentences:['سعيد يقرأ قصة','أجلس على الكرسي','اشترت أمي سمكا']},
+ {title:'الدرس 4: المد بالألف',letter:'ا',goal:'أقرأ كلمات فيها مد بالألف.',words:['باب','مال','نام','سار'],sentences:['نام رامي مبكرا','سار الطفل إلى القسم','هذا باب كبير']}
+];
+
+const stories=[
+ {title:'القلم الذكي',img:'✏️📚',text:'وجدت لينا قلما جديدا فوق الطاولة. كتبت به كلمة كتاب، فظهر بجانبها نجم صغير. فرحت لينا وقالت: سأكتب كل يوم كلمة جديدة. في المساء قرأت لوالدتها الكلمات التي تعلمتها.',words:['قلم','كتاب','نجمة','كلمة','قرأت'],qs:['ماذا وجدت لينا فوق الطاولة؟','ما الكلمة التي كتبتها لينا؟','ماذا قررت لينا أن تفعل كل يوم؟']},
+ {title:'رحلة إلى المكتبة',img:'🏫📖',text:'ذهب سامي مع معلمته إلى مكتبة المدرسة. اختار قصة عن عصفور صغير يبحث عن صديق. قرأ سامي الصفحة الأولى ببطء، ثم أعاد القراءة بثقة. في النهاية استعار القصة ليقرأها في البيت.',words:['مكتبة','مدرسة','قصة','عصفور','ثقة'],qs:['إلى أين ذهب سامي؟','عن ماذا كانت القصة؟','لماذا استعار سامي القصة؟']},
+ {title:'هدية النجاح',img:'🎁⭐',text:'تدربت مريم على الإملاء لمدة أسبوع كامل. كانت تخطئ في بعض الكلمات، لكنها لم تتوقف. ساعدتها الأستاذة لينا على تصحيح الأخطاء. يوم الخميس كتبت مريم الجمل دون خطأ، فحصلت على نجمة النجاح.',words:['إملاء','أسبوع','تخطئ','تصحيح','نجمة'],qs:['على ماذا تدربت مريم؟','من ساعد مريم على تصحيح الأخطاء؟','متى حصلت مريم على نجمة النجاح؟']}
+];
+
+let currentLesson=0;
+let currentStory=0;
+let audioCtx=null;
+
+function ding(){
+ try{
+   if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+   const o=audioCtx.createOscillator();
+   const g=audioCtx.createGain();
+   o.connect(g); g.connect(audioCtx.destination);
+   o.type='sine';
+   o.frequency.setValueAtTime(880,audioCtx.currentTime);
+   o.frequency.exponentialRampToValueAtTime(1320,audioCtx.currentTime+0.08);
+   g.gain.setValueAtTime(0.0001,audioCtx.currentTime);
+   g.gain.exponentialRampToValueAtTime(0.18,audioCtx.currentTime+0.015);
+   g.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+0.22);
+   o.start(); o.stop(audioCtx.currentTime+0.23);
+   if(navigator.vibrate) navigator.vibrate(25);
+ }catch(e){}
+}
+
+function speak(text){
+ ding();
+ try{
+   window.speechSynthesis.cancel();
+   const u=new SpeechSynthesisUtterance(text);
+   u.lang='ar';
+   u.rate=0.78;
+   u.pitch=1.05;
+   u.volume=1;
+   window.speechSynthesis.speak(u);
+ }catch(e){
+   alert('الصوت غير مدعوم في هذا المتصفح. جربي فتحه في Chrome.');
+ }
+}
+
+function show(id){
+ ding();
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ window.scrollTo(0,0);
+}
+
+function openLesson(i){
+ ding();
+ currentLesson=i;
+ const l=lessons[i];
+ lessonTitle.textContent=l.title;
+ bigLetter.textContent=l.letter;
+ goal.textContent=l.goal;
+ words.innerHTML=l.words.map(w=>`
+   <div class="wordRow">
+     <button class="soundBtn" onclick="speak('${w}')">استمع</button>
+     <div class="wordText">${w}</div>
+   </div>`).join('');
+ sentences.innerHTML=l.sentences.map(s=>`
+   <div class="sentence">
+     <button class="soundBtn purpleSound" onclick="speak('${s}')">استمع</button>
+     <span>${s}</span>
+   </div>`).join('');
+ showNoDing('lessonDetail');
+}
+
+function showNoDing(id){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ window.scrollTo(0,0);
+}
+
+function openStory(i){
+ ding();
+ currentStory=i;
+ const s=stories[i];
+ storyTitle.textContent=s.title;
+ storyImg.textContent=s.img;
+ storyText.textContent=s.text;
+ storyWords.innerHTML=s.words.map(w=>`
+   <div class="wordRow">
+     <button class="soundBtn" onclick="speak('${w}')">استمع</button>
+     <div class="wordText">${w}</div>
+   </div>`).join('');
+ storyQuestions.innerHTML=s.qs.map((q,i)=>`<div class="q">${i+1}. ${q}</div>`).join('');
+ showNoDing('storyDetail');
+}
+
+function checkDictation(){
+ ding();
+ const v=document.getElementById('dictInput').value.trim();
+ dictResult.textContent = v==='مدرسة' ? 'أحسنت! إجابة صحيحة ⭐' : 'حاول مرة أخرى، الكلمة هي: مدرسة';
+}
+
+document.addEventListener('click', function(e){
+ const open = e.target.closest('[data-open]');
+ if(open){ show(open.dataset.open); return; }
+
+ const les = e.target.closest('[data-lesson]');
+ if(les){ openLesson(Number(les.dataset.lesson)); return; }
+
+ const story = e.target.closest('[data-story]');
+ if(story){ openStory(Number(story.dataset.story)); return; }
+});
+
+document.getElementById('listenLessonBtn').addEventListener('click', ()=>speak(lessons[currentLesson].words.join('. ')));
+document.getElementById('dictListen').addEventListener('click', ()=>speak('مدرسة'));
+document.getElementById('checkDict').addEventListener('click', checkDictation);
+document.getElementById('builderListen').addEventListener('click', ()=>speak('كتاب'));
+document.getElementById('nextBuilder').addEventListener('click', ()=>{ding(); alert('سيتم إضافة كلمات جديدة في النسخة القادمة');});
+document.getElementById('listenStoryBtn').addEventListener('click', ()=>speak(stories[currentStory].text));
+document.getElementById('finishStory').addEventListener('click', ()=>{ding(); alert('أحسنت! أنهيت القصة ⭐');});
+
+
+
+let deferredPrompt;
+const installBtn=document.getElementById('installBtn');
+window.addEventListener('beforeinstallprompt', e=>{
+ e.preventDefault();
+ deferredPrompt=e;
+ installBtn.style.display='block';
+});
+installBtn.addEventListener('click', async()=>{
+ ding();
+ if(!deferredPrompt){
+   alert('هذه نسخة رابط سهلة من التطبيق. للتثبيت الكامل نرفع لاحقا النسخة التي تحتوي manifest و icons.');
+   return;
+ }
+ deferredPrompt.prompt();
+ await deferredPrompt.userChoice;
+ deferredPrompt=null;
+ installBtn.style.display='none';
+});
+</script>
+</body>
+</html>
